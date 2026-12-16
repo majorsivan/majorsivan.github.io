@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Все работы — Иван Майоров</title>
+<meta name="description" content="Все работы фотографа Ивана Майорова: портреты и репортажи.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&family=Prata&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Crect width=%27200%27 height=%27200%27 rx=%2740%27 fill=%27%230a0a0a%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2770%27 fill=%27none%27 stroke=%27%23e6e4df%27 stroke-width=%2710%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MAJORS IVAN"><meta property="og:title" content="MAJORS IVAN — фотограф Иван Майоров, Москва"><meta property="og:description" content="Портреты и репортажи. Избранные работы, услуги и контакты."><meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="intro"><h1>Работы</h1><p>Портрет и репортаж.</p></section>
+<div class="filters" id="flt"><button class="on" data-f="all">Все</button><button data-f="portrait">Портрет</button><button data-f="report">Репортаж</button></div>
+<div class="gal" id="gal"></div>
+<div class="more"><a href="https://majorsivan.ru/portretnaya-s-yomka-1">Полный архив на старом сайте →</a></div>
+</main>
+<script src="data.js"></script>
+<script>{
+const key=(g,i)=>g+i, best=new Set(BEST.map(([g,i])=>key(g,i)));
+const rest=[];['portrait','report'].forEach(g=>GALLERY[g].forEach((p,i)=>{if(!best.has(key(g,i)))rest.push([g,i])}));
+const list=[...BEST,...rest];
+const gal=document.getElementById('gal');
+const draw=f=>{gal.innerHTML=list.filter(([g])=>f==='all'||g===f).map(([g,i])=>`<a href="photo.html?g=${g}&i=${i}"><img src="${GALLERY[g][i].S}" alt="Иван Майоров, ${g==='portrait'?'портрет':'репортаж'}" loading="lazy" decoding="async"></a>`).join('');fadeIn(gal);};
+document.querySelectorAll('#flt button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#flt button').forEach(x=>x.classList.toggle('on',x===b));gal.classList.add('swap');setTimeout(()=>{draw(b.dataset.f);requestAnimationFrame(()=>gal.classList.remove('swap'))},300)}));
+const f0=['portrait','report'].includes(location.hash.slice(1))?location.hash.slice(1):'all';document.querySelectorAll('#flt button').forEach(x=>x.classList.toggle('on',x.dataset.f===f0));draw(f0);}</script>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Иван Майоров — фотограф, Москва</title>
+<meta name="description" content="Иван Майоров, портретный и репортажный фотограф в Москве. Избранные работы, услуги, контакты.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&family=Prata&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Crect width=%27200%27 height=%27200%27 rx=%2740%27 fill=%27%230a0a0a%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2770%27 fill=%27none%27 stroke=%27%23e6e4df%27 stroke-width=%2710%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MAJORS IVAN"><meta property="og:title" content="MAJORS IVAN — фотограф Иван Майоров, Москва"><meta property="og:description" content="Портреты и репортажи. Избранные работы, услуги и контакты."><meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="intro-x" id="intro" hidden>
+  <button class="mark" id="mark" aria-label="Войти на сайт">
+    <span class="tilt" id="tilt">
+      <span class="l3d">
+        <svg class="gh g1" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88"/></svg>
+        <svg class="gh g2" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88"/></svg>
+        <svg class="main" id="logo" viewBox="0 0 200 200"><circle id="ring" cx="100" cy="100" r="88"/><g id="iris"></g></svg>
+        <span class="sheen"></span>
+      </span>
+    </span>
+    <span class="wm" id="wm"></span>
+    <span class="sub">Нажмите на&nbsp;логотип, чтобы войти</span>
+  </button>
+</div>
+<div class="cur" id="cur" hidden><i></i><i></i></div>
+<div class="flash" id="flash"></div>
+
+<div class="site" id="site">
+<main>
+  <header class="mast">
+    <h1 class="name fx">Иван Майоров</h1>
+    <div class="mast-b fx" style="--k:2">
+      <p>Фотограф. Портрет и&nbsp;репортаж, Москва.</p>
+      <p class="mute">Съёмки по&nbsp;записи. <button class="tlink" data-book>Записаться →</button></p>
+    </div>
+  </header>
+
+  <section class="chap">
+    <div class="chap-h fx" style="--k:3"><h2>Портрет</h2><a class="tlink" href="works.html#portrait">Все портреты →</a></div>
+    <div class="cmp a" id="cmpP"></div>
+  </section>
+
+  <section class="chap">
+    <div class="chap-h"><h2>Репортаж</h2><a class="tlink" href="works.html#report">Все репортажи →</a></div>
+    <div class="cmp b" id="cmpR"></div>
+  </section>
+
+  <section class="chap">
+    <div class="chap-h"><h2>Публикации</h2><a class="tlink" href="media.html">Все публикации →</a></div>
+    <div class="covers" id="covers"></div>
+  </section>
+
+  <section class="chap words">
+    <blockquote id="q"></blockquote>
+    <a class="tlink" href="reviews.html">Отзывы →</a>
+  </section>
+
+  <section class="end">
+    <button class="big" data-book>Записаться на&nbsp;съёмку</button>
+    <p class="mute"><a href="mailto:majorsivan21@yandex.ru">majorsivan21@yandex.ru</a> · <a href="tel:+79015118216">8&nbsp;901&nbsp;511&nbsp;82&nbsp;16</a> · <a href="https://vk.com/majors_ivan">ВКонтакте</a></p>
+  </section>
+</main>
+</div>
+
+<script src="data.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const P = GALLERY.portrait, R = GALLERY.report;
+  const total = P.length + R.length;
+
+  const ph = (g, i, size) => `<a href="photo.html?g=${g}&i=${i}"><img src="${GALLERY[g][i][size || 'S']}" alt="Иван Майоров, ${g === 'portrait' ? 'портрет' : 'репортаж'}" loading="lazy" decoding="async"></a>`;
+  $('cmpP').innerHTML = [ph('portrait', 26, 'L'), ph('portrait', 3), ph('portrait', 30)].join('');
+  $('cmpR').innerHTML = [ph('report', 5, 'L'), ph('portrait', 37), ph('report', 19)].join('');
+  $('covers').innerHTML = MEDIA.slice(1, 7).map(([t, s, img]) => `<a href="media.html"><img src="${img}" alt="${esc(t)}" loading="lazy"><span>${esc(t)}</span></a>`).join('');
+  const [qn, qt] = REVIEWS[0];
+  $('q').innerHTML = `<p>${esc(qt)}</p><cite>${esc(qn)}</cite>`;
+
+  /* интро с логотипом */
+  const intro = $('intro'), cur = $('cur'), site = $('site'), iris = $('iris'), flash = $('flash');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const showSite = () => { site.classList.add('in'); };
+  if (location.hash === '#site') { showSite(); }
+  else {
+    let entered = false;
+    [['portrait', 26, 'L'], ['portrait', 3, 'S'], ['portrait', 30, 'S']].forEach(([g, i, z]) => { new Image().src = GALLERY[g][i][z]; });
+    intro.hidden = false; document.body.classList.add('locked');
+    iris.innerHTML = irisPaths(100);
+    $('wm').innerHTML = [...'MAJORS IVAN'].map((c, k) => `<i style="--k:${k}">${c === ' ' ? '&nbsp;' : c}</i>`).join('');
+    const tilt = $('tilt');
+    setTimeout(() => addEventListener('pointermove', e => {
+      if (entered) return;
+      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      tilt.style.transform = `rotateY(${x * 22}deg) rotateX(${-y * 22}deg)`;
+    }), 3000);
+    /* прорисовка линий */
+    const lines = [$('ring'), ...iris.children];
+    lines.forEach((el, k) => {
+      const L = el.getTotalLength();
+      el.style.strokeDasharray = L; el.style.strokeDashoffset = L;
+      el.style.transition = `stroke-dashoffset ${k ? 1.2 : 2}s cubic-bezier(.6,0,.2,1) ${k ? .9 + k * .12 : .3}s`;
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => { intro.classList.add('on'); lines.forEach(el => el.style.strokeDashoffset = 0); }));
+    const lit = setTimeout(() => intro.classList.add('lit'), 2900);
+    const hint = setTimeout(() => { if (entered) return; intro.classList.add('hint'); setTimeout(() => intro.classList.add('pulse'), 1500); }, 2900 + 5000);
+
+    const enter = () => {
+      if (entered) return; entered = true; clearTimeout(hint); clearTimeout(lit);
+      intro.classList.remove('hint', 'pulse', 'lit'); intro.classList.add('go');
+      $('tilt').style.transform = '';
+      lines.forEach(el => { el.style.transition = 'none'; el.style.strokeDasharray = 'none'; });
+      const l3d = intro.querySelector('.l3d');
+      const r0 = l3d.getBoundingClientRect(), base = r0.width;
+      l3d.style.animation = 'none'; l3d.style.opacity = 1;
+      const ph = document.createElement('span'); ph.style.cssText = `display:block;width:${base}px;height:${base}px`; l3d.after(ph);
+      document.body.append(l3d); l3d.classList.add('fly');
+      Object.assign(l3d.style, { position: 'fixed', zIndex: 102, pointerEvents: 'none', color: 'var(--ink)', left: (r0.left + base / 2) + 'px', top: (r0.top + base / 2) + 'px', transform: 'translate(-50%,-50%)' });
+      const target = Math.hypot(innerWidth, innerHeight) * 1.6;
+      /* логотип плавно вырастает на весь экран, диафрагма раскрывается, сквозь неё проявляется сайт */
+      const dur = still ? 1 : 2200, t0 = performance.now();
+      const ease = k => k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
+      let shown = false;
+      const step = now => {
+        const k = Math.min((now - t0) / dur, 1), e = ease(k);
+        l3d.style.width = (base + (target - base) * e) + 'px'; l3d.style.transform = `translate(-50%,-50%) rotate(${e * 40}deg)`;
+        iris.innerHTML = irisPaths(100 - 70 * e, 88, 30 * e);
+        intro.style.background = `rgba(5,5,5,${Math.max(0, 1 - Math.max(0, k - .3) / .5)})`;
+        l3d.style.opacity = k > .75 ? Math.max(0, 1 - (k - .75) / .25) : 1;
+        if (k > .4 && !shown) { shown = true; showSite(); }
+        if (k < 1) return requestAnimationFrame(step);
+        intro.remove(); cur.remove(); flash.remove(); l3d.remove();
+        document.body.classList.remove('locked');
+        history.replaceState(null, '', '#site');
+      };
+      requestAnimationFrame(step);
+    };
+    $('mark').addEventListener('click', enter);
+    addEventListener('keydown', e => { if (!entered && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) { e.preventDefault(); enter(); } });
+    setTimeout(() => { addEventListener('wheel', () => intro.isConnected && enter(), { once: true, passive: true }); addEventListener('touchmove', () => intro.isConnected && enter(), { once: true, passive: true }); }, 1500);
+  }
+}
+</script>
+<script src="site.js"></script>
+</body>
+</html>

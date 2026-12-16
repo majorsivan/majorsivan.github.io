@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Публикации — Иван Майоров</title>
+<meta name="description" content="Публикации Ивана Майорова в журналах, выставках и фотоконкурсах.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&family=Prata&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Crect width=%27200%27 height=%27200%27 rx=%2740%27 fill=%27%230a0a0a%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2770%27 fill=%27none%27 stroke=%27%23e6e4df%27 stroke-width=%2710%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MAJORS IVAN"><meta property="og:title" content="MAJORS IVAN — фотограф Иван Майоров, Москва"><meta property="og:description" content="Портреты и репортажи. Избранные работы, услуги и контакты."><meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+<h1>Публикации</h1>
+<div class="mgrid" id="mg"></div>
+</main>
+<script src="data.js"></script>
+<script>{const m=document.getElementById('mg');m.innerHTML=MEDIA.map(([t,s,img])=>`<a href="${img}"><div class="im"><img src="${img}" alt="${esc(t)}" loading="lazy"></div><b>${esc(t)}</b><span>${esc(s)}</span></a>`).join('');}</script>
+<script src="site.js"></script>
+</body>
+</html>

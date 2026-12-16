@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Услуги и цены — Иван Майоров</title>
+<meta name="description" content="Тарифы на портретную и репортажную съёмку, исходники, условия.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&family=Prata&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Crect width=%27200%27 height=%27200%27 rx=%2740%27 fill=%27%230a0a0a%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2770%27 fill=%27none%27 stroke=%27%23e6e4df%27 stroke-width=%2710%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MAJORS IVAN"><meta property="og:title" content="MAJORS IVAN — фотограф Иван Майоров, Москва"><meta property="og:description" content="Портреты и репортажи. Избранные работы, услуги и контакты."><meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+<h1>Услуги и цены</h1>
+<div class="cols"><h2>Портрет</h2><div><table class="tbl" id="tp"></table><p class="mute" style="margin-top:18px">На улице и/или в студии, аренда студии отдельно. Выезд вне студии 4 000 ₽.</p></div></div>
+<div class="cols"><h2>Репортаж</h2><div><table class="tbl" id="tr"></table><p class="mute" style="margin-top:18px">Съёмка дольше 2 часов по тарифу «Экспресс» оплачивается по полному тарифу.</p></div></div>
+<div class="cols"><h2>Дополнительно</h2><div><table class="tbl">
+  <tr><td>Исходники RAW</td><td class="d">Все отобранные кадры, 1–2 дня</td><td>6 000 ₽</td></tr>
+  <tr><td>Исходники JPEG</td><td class="d">Все отобранные кадры, 1–2 дня</td><td>3 000 ₽</td></tr>
+  <tr><td>Сертификат</td><td class="d">На любой тариф портретной съёмки</td><td>по тарифу</td></tr>
+</table></div></div>
+<div class="cols"><h2>Условия</h2><div class="faq">
+  <details><summary>Что входит в стоимость</summary><div class="txt"><p>Разработка идеи и образа под вас. Образ и локация подбираются тщательно, чтобы всё сочеталось по цвету и стилю; иногда одежду нужно купить или взять в аренду.</p><p>Помощь в позировании. Обработка в тонах, которые подходят идее: холодных, тёплых, мрачных или светлых.</p></div></details>
+  <details><summary>Что оплачивается отдельно</summary><div class="txt"><p>Аренда студии и дополнительного света: я нахожу и бронирую, вы оплачиваете полную стоимость. Стилист и визажист по желанию, образ согласуется со мной. Выезд вне студии 4 000 ₽.</p></div></details>
+  <details><summary>Предоплата</summary><div class="txt"><p>50% при бронировании даты. Не возвращается при отмене по вашей инициативе, сохраняется при переносе.</p></div></details>
+  <details><summary>Правила</summary><div class="txt"><p>Исходники только за доплату. Накладывать фильтры на готовые фото нельзя. Фото готовы в течение двух недель после съёмки. Хранение на Яндекс.Диске и Диске Wfolio 30 дней.</p><p>Если фото не должны попасть в портфолио, скажите при брони: наценка 40%. Если просто не отмечать вас в постах, доплаты нет.</p></div></details>
+</div></div>
+</main>
+<script src="data.js"></script>
+<script>{const row=t=>([n,p,l])=>`<tr><td>${esc(n)}</td><td class="d">${l.map(esc).join(' · ')}</td><td>${esc(p)}<br><button class="bkr" data-book data-type="${t}" data-tariff="${esc(n)}">Записаться</button></td></tr>`;
+document.getElementById('tp').innerHTML=PRICES.portrait.map(row('Портрет')).join('');document.getElementById('tr').innerHTML=PRICES.report.map(row('Репортаж')).join('');}</script>
+<script src="site.js"></script>
+</body>
+</html>

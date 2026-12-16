@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Фото — Иван Майоров</title>
+<meta name="description" content="Просмотр фотографии из портфолио Ивана Майорова.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&family=Prata&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Crect width=%27200%27 height=%27200%27 rx=%2740%27 fill=%27%230a0a0a%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2770%27 fill=%27none%27 stroke=%27%23e6e4df%27 stroke-width=%2710%27/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MAJORS IVAN"><meta property="og:title" content="MAJORS IVAN — фотограф Иван Майоров, Москва"><meta property="og:description" content="Портреты и репортажи. Избранные работы, услуги и контакты."><meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="pv">
+  <div class="pv-top"><a href="index.html#site" style="color:var(--ink);font-size:13px;letter-spacing:.32em">MAJORS IVAN</a><a href="works.html">Все работы</a></div>
+  <div class="pv-stage"><button class="pr" id="pr" aria-label="Предыдущее"></button><img id="big" alt="Фотография из портфолио"><button class="nx" id="nx" aria-label="Следующее"></button></div>
+  <div class="pv-bot"><button id="pb">← Назад</button><span id="cnt"></span><button id="nb">Дальше →</button></div>
+</main>
+<script src="data.js"></script>
+<script>{
+const q=new URLSearchParams(location.search),g=GALLERY[q.get('g')]?q.get('g'):'portrait',L=GALLERY[g];let i=Math.min(Math.max(+q.get('i')||0,0),L.length-1);
+const $=id=>document.getElementById(id),b=$('big');
+const show=n=>{i=(n+L.length)%L.length;b.style.opacity=0;const im=new Image();im.onload=()=>{b.src=im.src;b.style.opacity=1};im.src=L[i].L;
+$('cnt').textContent=(g==='portrait'?'Портрет':'Репортаж')+' · '+(i+1)+' / '+L.length;history.replaceState(null,'','?g='+g+'&i='+i);[L[(i+1)%L.length]].forEach(p=>{new Image().src=p.L});};
+$('pr').onclick=$('pb').onclick=()=>show(i-1);$('nx').onclick=$('nb').onclick=()=>show(i+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+let x0=null;b.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});b.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(d<0?i+1:i-1);x0=null});
+show(i);document.querySelectorAll('a[href]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+}</script>
+</body>
+</html>
